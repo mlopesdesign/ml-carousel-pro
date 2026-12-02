@@ -54,8 +54,8 @@ class MLCP_Assets {
         wp_localize_script('mlcp-admin', 'mlcpAdmin', array(
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('mlcp_admin_nonce'),
-            'chooseImage' => __('Escolher imagem', MLCP_TEXT_DOMAIN),
-            'useImage' => __('Usar imagem', MLCP_TEXT_DOMAIN),
+            'chooseImage' => __('Escolher imagem ou vídeo', MLCP_TEXT_DOMAIN),
+            'useImage' => __('Usar esta mídia', MLCP_TEXT_DOMAIN),
             'selectGroupFirst' => __('Selecione um grupo primeiro.', MLCP_TEXT_DOMAIN),
             'saveSuccess' => __('Ordenação salva com sucesso.', MLCP_TEXT_DOMAIN),
             'saveError' => __('Não foi possível salvar a ordenação.', MLCP_TEXT_DOMAIN),

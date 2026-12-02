@@ -97,7 +97,7 @@
                     <article class="mlcp-analytics-item">
                         <div class="mlcp-analytics-thumb">
                             <?php if ($img) : ?>
-                                <img src="<?php echo esc_url($img); ?>" alt="" />
+                                <?php echo MLCP_Helpers::admin_thumb_html($item->ID); // phpcs:ignore -- HTML montado e escapado no helper ?>
                             <?php else : ?>
                                 <span>Sem imagem</span>
                             <?php endif; ?>

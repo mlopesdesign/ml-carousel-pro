@@ -4,7 +4,7 @@ Tags: carousel, banner, slider, shortcode, groups
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.13.1
+Stable tag: 1.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,8 +46,26 @@ No modo Contain, a imagem é exibida inteira sem corte, ideal para logos ou imag
 
 == Changelog ==
 
+= 1.15.0 =
+* Novo: slide em vídeo (MP4/WebM) — toca sozinho, sem som, em loop e sem controles, no carrossel e na Agenda.
+* Novo: WebP animado e GIF animado animam no banner: o plugin usa o arquivo original (os tamanhos reduzidos do WordPress ficam parados no 1º quadro).
+* Biblioteca de mídia do item aceita imagem e vídeo; prévia do vídeo no editor e nas listas do painel.
+
+= 1.14.3 =
+* Atualização automática: quando a API do GitHub não responde ou está sem cota (limite de 60 consultas/hora por IP, comum em hospedagem compartilhada), o plugin consulta a página de releases do GitHub e oferece a versão nova do mesmo jeito. Token opcional (MLCP_GITHUB_TOKEN). A tela de licença mostra o motivo da última falha.
+
+= 1.14.2 =
+* Tablet (até 980px): a largura dos cards passa a ser calculada pela área visível do carrossel (container query). Antes o cálculo usava a trilha inteira e cada card ficava maior que a tela, com a imagem cortada.
+
+= 1.14.1 =
+* Template Agenda: atributo accent (cor da data) para usar em qualquer site; opções documentadas na tela Shortcodes.
+
+= 1.14.0 =
+* Novo template Agenda: [ml_carousel group="eventos" template="agenda" visible="3" interval="4000"]. Data grande, título, subtítulo e cartaz em ordem de data; eventos passados somem; com mais itens que visible, a lista sobe sozinha (pausa no mouse/foco, respeita reduzir movimento). Cartaz abre no lightbox do plugin; com link, o título leva ao link.
+
 = 1.13.1 =
-* Corrigido (crítico): com o plugin ativo sozinho (sem outro plugin ML que carregasse o cliente de licença antes), o site inteiro caía com erro fatal "Class ML_License_Client_V2 not found". O cliente de licença agora é carregado sempre. Nenhuma mudança de comportamento.
+* Corrigido (critico): a 1.13.0 derrubava o site inteiro (erro fatal "Class ML_License_Client_V2 not found") quando nenhum outro plugin ML com o cliente de licenca estava ativo e carregado antes. O arquivo do gerenciador de licenca saia antes de carregar o cliente. Agora o cliente e carregado sempre, antes de qualquer verificacao, e a classe do gerenciador e declarada de forma condicional.
+* Nenhuma mudanca de comportamento: licenca, teste gratis de 30 dias, banners, grupos, shortcodes, analytics e configuracoes continuam iguais. Nenhum dado e apagado.
 
 = 1.13.0 =
 * Licenca pelo site tools.mlopesdesign.com.br (ML License Hub). O servidor antigo license.mlopesdesign.com.br nao e mais consultado.

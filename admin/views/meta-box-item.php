@@ -1,19 +1,18 @@
 <div class="mlcp-item-grid">
     <div class="mlcp-field mlcp-field-full">
-        <label>Imagem</label>
+        <label>Imagem ou vídeo</label>
         <div class="mlcp-image-picker">
             <input type="hidden" name="mlcp_image_id" id="mlcp_image_id" value="<?php echo esc_attr($meta['image_id']); ?>" />
             <input type="text" name="mlcp_image_url" id="mlcp_image_url" value="<?php echo esc_attr($meta['image_url']); ?>" placeholder="https://..." />
             <button type="button" class="button" id="mlcp_choose_image">Biblioteca</button>
             <button type="button" class="button" id="mlcp_remove_image">Limpar</button>
         </div>
+        <?php $mlcp_is_video = MLCP_Helpers::is_video((int) $meta['image_id'], (string) $meta['image_url']); ?>
         <div class="mlcp-preview">
-            <?php if ($meta['image_url']) : ?>
-                <img id="mlcp_preview_image" src="<?php echo esc_url($meta['image_url']); ?>" alt="" />
-            <?php else : ?>
-                <img id="mlcp_preview_image" src="" alt="" style="display:none;" />
-            <?php endif; ?>
+            <img id="mlcp_preview_image" src="<?php echo ($meta['image_url'] && !$mlcp_is_video) ? esc_url($meta['image_url']) : ''; ?>" alt=""<?php echo ($meta['image_url'] && !$mlcp_is_video) ? '' : ' style="display:none;"'; ?> />
+            <video id="mlcp_preview_video" src="<?php echo $mlcp_is_video ? esc_url($meta['image_url']) : ''; ?>" autoplay muted loop playsinline<?php echo $mlcp_is_video ? '' : ' style="display:none;"'; ?>></video>
         </div>
+        <p class="description">Aceita JPG, PNG, WebP (inclusive animado), GIF animado e vídeo MP4/WebM — o vídeo toca sozinho, sem som e em loop.</p>
     </div>
 
     <div class="mlcp-field">

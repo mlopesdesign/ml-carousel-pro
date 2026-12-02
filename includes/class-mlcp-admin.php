@@ -147,8 +147,8 @@ class MLCP_Admin {
         $meta = MLCP_Helpers::get_item_meta($post_id);
 
         if ($column === 'mlcp_image') {
-            $img = MLCP_Helpers::get_image_url($post_id, 'thumbnail');
-            echo $img ? '<img src="' . esc_url($img) . '" style="width:72px;height:48px;object-fit:cover;border-radius:8px;" alt="" />' : '&mdash;';
+            $thumb = MLCP_Helpers::admin_thumb_html($post_id, 'width:72px;height:48px;object-fit:cover;border-radius:8px;');
+            echo $thumb !== '' ? $thumb : '&mdash;';
         } elseif ($column === 'mlcp_subtitle') {
             echo $meta['subtitle_display'] ? esc_html($meta['subtitle_display']) : '&mdash;';
         } elseif ($column === 'mlcp_group') {
@@ -470,7 +470,7 @@ class MLCP_Admin {
                 $img = MLCP_Helpers::get_image_url($post->ID, 'thumbnail');
                 echo '<li class="mlcp-sort-item" data-post-id="' . esc_attr($post->ID) . '">';
                 echo '<span class="mlcp-sort-handle">⋮⋮</span>';
-                echo $img ? '<img src="' . esc_url($img) . '" alt="" />' : '<span class="mlcp-sort-placeholder">Sem imagem</span>';
+                echo $img ? MLCP_Helpers::admin_thumb_html($post->ID, 'width:72px;height:48px;object-fit:cover;border-radius:8px;') : '<span class="mlcp-sort-placeholder">Sem imagem</span>';
                 echo '<div class="mlcp-sort-content"><strong>' . esc_html(get_the_title($post->ID)) . '</strong><span>' . esc_html((string) MLCP_Helpers::get_item_meta($post->ID)['subtitle_display']) . '</span></div>';
                 echo '</li>';
             }
