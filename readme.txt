@@ -4,7 +4,7 @@ Tags: carousel, banner, slider, shortcode, groups
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.14.3
+Stable tag: 1.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,11 @@ Sim. Cada grupo tem suas próprias configurações de layout, dimensões, autopl
 No modo Contain, a imagem é exibida inteira sem corte, ideal para logos ou imagens com proporções variadas.
 
 == Changelog ==
+
+= 1.15.0 =
+* Novo: slide em vídeo (MP4/WebM) — toca sozinho, sem som, em loop e sem controles, no carrossel e na Agenda.
+* Novo: WebP animado e GIF animado animam no banner: o plugin usa o arquivo original (os tamanhos reduzidos do WordPress ficam parados no 1º quadro).
+* Biblioteca de mídia do item aceita imagem e vídeo; prévia do vídeo no editor e nas listas do painel.
 
 = 1.14.3 =
 * Atualização automática: quando a API do GitHub não responde ou está sem cota (limite de 60 consultas/hora por IP, comum em hospedagem compartilhada), o plugin consulta a página de releases do GitHub e oferece a versão nova do mesmo jeito. Token opcional (MLCP_GITHUB_TOKEN). A tela de licença mostra o motivo da última falha.

@@ -163,6 +163,7 @@ class MLCP_Shortcodes {
                         if (!$img_full) {
                             $img_full = $img;
                         }
+                        $is_video = MLCP_Helpers::get_media_type($item->ID) === 'video';
                         $has_link = !empty($meta['link']) && trim($meta['link']) !== '' && trim($meta['link']) !== '#';
                         $target   = !empty($meta['new_tab']) ? ' target="_blank" rel="noopener noreferrer"' : '';
                         $title    = esc_attr(get_the_title($item->ID));
@@ -175,6 +176,8 @@ class MLCP_Shortcodes {
                                    href="<?php echo esc_url($meta['link']); ?>"
                                    <?php echo $target; ?>
                                    aria-label="<?php echo esc_attr($title); ?>">
+                            <?php elseif ($is_video) : ?>
+                                <span class="mlcp-link mlcp-link--video" data-mlcp-item-id="<?php echo esc_attr($item->ID); ?>">
                             <?php else : ?>
                                 <span class="mlcp-link mlcp-link--lightbox"
                                       data-mlcp-track-click="1"
@@ -186,7 +189,11 @@ class MLCP_Shortcodes {
                                       data-mlcp-lightbox-alt="<?php echo esc_attr($title); ?>">
                             <?php endif; ?>
                                 <div class="mlcp-image-wrap">
+                                    <?php if ($is_video) : ?>
+                                    <video class="mlcp-video" autoplay muted loop playsinline preload="metadata" aria-label="<?php echo $title; ?>"><source src="<?php echo esc_url($img); ?>" type="<?php echo esc_attr(MLCP_Helpers::video_mime($img)); ?>"></video>
+                                    <?php else : ?>
                                     <img src="<?php echo esc_url($img); ?>" alt="<?php echo $title; ?>" />
+                                    <?php endif; ?>
                                     <?php if ($overlay_enabled && $overlay_opacity > 0) : ?><div class="mlcp-overlay"></div><?php endif; ?>
                                     <?php if ($show_title || ($show_subtitle && !empty($meta['subtitle_display']))) : ?>
                                     <div class="mlcp-caption">
@@ -286,7 +293,9 @@ class MLCP_Shortcodes {
                 $out .= '<span class="mlcp-ag-sub">' . esc_html($meta['subtitle']) . '</span>';
             }
             $out .= '</span>';
-            if ($img) {
+            if ($img && MLCP_Helpers::get_media_type($item->ID) === 'video') {
+                $out .= '<span class="mlcp-ag-poster"><video autoplay muted loop playsinline preload="metadata" aria-label="' . esc_attr('Cartaz: ' . $title) . '"><source src="' . esc_url($full) . '" type="' . esc_attr(MLCP_Helpers::video_mime($full)) . '"></video></span>';
+            } elseif ($img) {
                 $alt = 'Cartaz: ' . $title . ($ts ? ', ' . wp_date('j \\d\\e F', $ts) : '');
                 $out .= '<span class="mlcp-ag-poster mlcp-link--lightbox" role="button" tabindex="0" data-mlcp-track-click="1" data-mlcp-item-id="' . esc_attr((string) $item->ID) . '" data-mlcp-lightbox="' . esc_url($full) . '" data-mlcp-lightbox-alt="' . esc_attr($alt) . '" aria-label="' . esc_attr('Ver cartaz: ' . $title) . '"><img src="' . esc_url($img) . '" alt="" loading="lazy" decoding="async"></span>';
             } else {

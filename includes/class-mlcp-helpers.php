@@ -248,12 +248,101 @@ class MLCP_Helpers {
     public static function get_image_url($post_id, $size = 'large') {
         $meta = self::get_item_meta($post_id);
         if (!empty($meta['image_id'])) {
+            // Vídeo e imagem animada (GIF/WebP): sempre o arquivo original —
+            // os tamanhos reduzidos que o WordPress gera ficam parados no 1º quadro.
+            if (self::is_video((int) $meta['image_id'], '') || self::is_animated_attachment((int) $meta['image_id'])) {
+                $orig = wp_get_attachment_url((int) $meta['image_id']);
+                if ($orig) {
+                    return $orig;
+                }
+            }
             $img = wp_get_attachment_image_url($meta['image_id'], $size);
             if ($img) {
                 return $img;
             }
         }
         return $meta['image_url'];
+    }
+
+    /** Mídia do item é vídeo (anexo de vídeo ou URL .mp4/.webm/.mov/.m4v). */
+    public static function is_video($attachment_id, $url) {
+        if ($attachment_id > 0) {
+            $mime = (string) get_post_mime_type($attachment_id);
+            if ($mime !== '') {
+                return strpos($mime, 'video/') === 0;
+            }
+        }
+        $path = (string) wp_parse_url((string) $url, PHP_URL_PATH);
+        return (bool) preg_match('/\.(mp4|webm|mov|m4v)$/i', $path);
+    }
+
+    /** Miniatura para telas do painel: <video> parado no 1º quadro quando for vídeo, senão <img>. */
+    public static function admin_thumb_html($post_id, $style = '') {
+        $url = self::get_image_url($post_id, 'thumbnail');
+        if (!$url) {
+            return '';
+        }
+        $st = $style !== '' ? ' style="' . esc_attr($style) . '"' : '';
+        if (self::get_media_type($post_id) === 'video') {
+            return '<video src="' . esc_url($url) . '#t=0.1" muted playsinline preload="metadata"' . $st . '></video>';
+        }
+        return '<img src="' . esc_url($url) . '" alt=""' . $st . ' />';
+    }
+
+    /** Tipo de mídia do item: 'video' ou 'image'. */
+    public static function get_media_type($post_id) {
+        $meta = self::get_item_meta($post_id);
+        return self::is_video((int) $meta['image_id'], (string) $meta['image_url']) ? 'video' : 'image';
+    }
+
+    /** MIME do vídeo para o <source>. */
+    public static function video_mime($url) {
+        $path = strtolower((string) wp_parse_url((string) $url, PHP_URL_PATH));
+        if (substr($path, -5) === '.webm') {
+            return 'video/webm';
+        }
+        if (substr($path, -4) === '.mov') {
+            return 'video/quicktime';
+        }
+        return 'video/mp4';
+    }
+
+    /** GIF ou WebP com mais de um quadro (resultado guardado em cache no anexo). */
+    public static function is_animated_attachment($attachment_id) {
+        $mime = (string) get_post_mime_type($attachment_id);
+        if ($mime !== 'image/gif' && $mime !== 'image/webp') {
+            return false;
+        }
+        $file = (string) get_attached_file($attachment_id);
+        $mtime = $file !== '' && file_exists($file) ? (string) filemtime($file) : '';
+        $cached = get_post_meta($attachment_id, '_mlcp_animated', true);
+        if (is_array($cached) && isset($cached['m'], $cached['a']) && $cached['m'] === $mtime) {
+            return (bool) $cached['a'];
+        }
+        $animated = $mtime !== '' && self::file_is_animated($file, $mime);
+        update_post_meta($attachment_id, '_mlcp_animated', array('m' => $mtime, 'a' => $animated ? 1 : 0));
+        return $animated;
+    }
+
+    private static function file_is_animated($file, $mime) {
+        $fh = @fopen($file, 'rb');
+        if (!$fh) {
+            return false;
+        }
+        if ($mime === 'image/webp') {
+            $head = (string) fread($fh, 64);
+            fclose($fh);
+            // WebP animado: chunk VP8X com o bit de animação, seguido de ANIM
+            return substr($head, 12, 4) === 'VP8X' && (ord($head[20] ?? "\0") & 0x02) === 0x02;
+        }
+        // GIF: mais de um bloco de imagem (descritor 0x2C precedido de fim de bloco de controle)
+        $frames = 0;
+        while (!feof($fh) && $frames < 2) {
+            $chunk = (string) fread($fh, 1024 * 100);
+            $frames += preg_match_all('#\x21\xF9\x04.{4}\x00#s', $chunk);
+        }
+        fclose($fh);
+        return $frames > 1;
     }
 
     public static function get_current_admin_context() {

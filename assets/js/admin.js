@@ -51,14 +51,15 @@ jQuery(function($){
     mediaFrame = wp.media({
       title: mlcpAdmin.chooseImage,
       button: { text: mlcpAdmin.useImage },
-      multiple: false
+      multiple: false,
+      library: { type: ['image', 'video'] }
     });
 
     mediaFrame.on('select', function(){
       const attachment = mediaFrame.state().get('selection').first().toJSON();
       $('#mlcp_image_id').val(attachment.id || '');
       $('#mlcp_image_url').val(attachment.url || '');
-      $('#mlcp_preview_image').attr('src', attachment.url || '').show();
+      mlcpPreview(attachment.url || '', attachment.type === 'video');
     });
 
     mediaFrame.open();
@@ -68,15 +69,22 @@ jQuery(function($){
     e.preventDefault();
     $('#mlcp_image_id').val('');
     $('#mlcp_image_url').val('');
-    $('#mlcp_preview_image').attr('src', '').hide();
+    mlcpPreview('', false);
   });
 
   $(document).on('input', '#mlcp_image_url', function(){
     const url = $(this).val();
-    if (url) {
-      $('#mlcp_preview_image').attr('src', url).show();
-    }
+    mlcpPreview(url, /\.(mp4|webm|mov|m4v)(\?|$)/i.test(url));
   });
+
+  // Prévia do item: imagem (inclui GIF/WebP animado) ou vídeo em loop
+  function mlcpPreview(url, isVideo){
+    const $img = $('#mlcp_preview_image');
+    const $vid = $('#mlcp_preview_video');
+    if (!url) { $img.attr('src', '').hide(); $vid.attr('src', '').hide(); return; }
+    if (isVideo) { $img.attr('src', '').hide(); $vid.attr('src', url).show(); }
+    else { $vid.attr('src', '').hide(); $img.attr('src', url).show(); }
+  }
 
   function makeSortable() {
     $('.mlcp-sort-list').sortable({
