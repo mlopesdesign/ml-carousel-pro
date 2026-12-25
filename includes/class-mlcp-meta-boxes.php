@@ -35,7 +35,7 @@ class MLCP_Meta_Boxes {
     public static function render_status($post) {
         $meta = MLCP_Helpers::get_item_meta($post->ID);
         echo '<div class="mlcp-field mlcp-field-side">';
-        echo '<label for="mlcp_expire_at">Expiracao do item</label>';
+        echo '<label for="mlcp_expire_at">Expiração do item</label>';
         echo '<input type="datetime-local" name="mlcp_expire_at" id="mlcp_expire_at" value="' . esc_attr(MLCP_Helpers::format_local_datetime($meta['expire_at'])) . '" />';
         echo '<p class="description">Quando chegar esse dia e hora, o item vai para a Lixeira e poderá ser restaurado ou excluído definitivamente.</p>';
         echo '</div>';
