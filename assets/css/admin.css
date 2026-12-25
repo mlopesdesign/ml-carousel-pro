@@ -316,3 +316,8 @@ body.post-type-mlcp_item.edit-php #posts-filter{clear:both;width:100%;overflow-x
 body.taxonomy-mlcp_group #col-right .col-wrap{overflow-x:auto}
 body.taxonomy-mlcp_group #col-right table.wp-list-table{table-layout:auto}
 body.taxonomy-mlcp_group #col-right table.wp-list-table th{white-space:nowrap}
+/* 1.16.1 listas suspensas: cor do campo e das opções */
+body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content select,
+body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content select:is(:hover,:focus,:active),
+body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content select :is(option,optgroup){background-color:#2D2D2D;color:#FFFFFF}
+body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content select option:is(:checked,:hover,:focus){background-color:#E8711A;color:#FFFFFF}

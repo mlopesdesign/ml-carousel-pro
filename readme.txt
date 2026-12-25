@@ -4,7 +4,7 @@ Tags: carousel, banner, slider, shortcode, groups
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.16.0
+Stable tag: 1.16.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,9 @@ Sim. Cada grupo tem suas próprias configurações de layout, dimensões, autopl
 No modo Contain, a imagem é exibida inteira sem corte, ideal para logos ou imagens com proporções variadas.
 
 == Changelog ==
+
+= 1.16.1 =
+* Corrigido: cores das listas suspensas no painel.
 
 = 1.16.0 =
 * Corrigido: em site com cache a estatística parava de contar. O contador agora usa o método do ML Statistic: robô não conta, repetição em 2 segundos é ignorada e o número de visitas continua valendo (melhorias de segurança).
