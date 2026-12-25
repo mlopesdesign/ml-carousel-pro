@@ -3,7 +3,7 @@
  * Licença do ML Banner Pro.
  *
  * 1.13.0: a licença passa a ser emitida e conferida pelo site tools.mlopesdesign.com.br
- * (módulo ML License Hub, cliente ML_License_Client_V2). O servidor antigo
+ * (módulo ML License Hub, cliente ML_Comum_Licenca). O servidor antigo
  * (license.mlopesdesign.com.br) não é mais consultado. Regras do padrão ML:
  * 1 licença = 1 site (o Pacote Agência vale em vários sites); teste grátis de 30 dias
  * por site; sem teste/licença válidos, o painel fica travado para criar/editar/apagar —
@@ -21,14 +21,6 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-// 1.13.1: o cliente de licença é carregado ANTES de qualquer saída antecipada.
-// Na 1.13.0 o `return` vinha antes do require_once; como o PHP declara a classe abaixo
-// já na compilação do arquivo, o class_exists() era sempre verdadeiro, o require_once
-// nunca rodava e o site caía com "Class ML_License_Client_V2 not found" quando nenhum
-// outro plugin ML tinha carregado o cliente antes. A classe agora é declarada de forma
-// condicional (não é içada), então a proteção contra declaração dupla funciona de verdade.
-require_once __DIR__ . '/class-ml-license-client.php';
-
 if ( ! class_exists( 'MLCP_License_Manager', false ) ) :
 
 class MLCP_License_Manager {
@@ -39,12 +31,12 @@ class MLCP_License_Manager {
     const ACCOUNT_URL = 'https://tools.mlopesdesign.com.br/minha-conta/';
     const AUTO_TRIAL  = 'mlcp_auto_trial_tried';
 
-    /** @var ML_License_Client_V2|null */
+    /** @var ML_Comum_Licenca|null */
     private static $client = null;
 
     public static function client() {
         if (null === self::$client) {
-            self::$client = new ML_License_Client_V2(array(
+            self::$client = new ML_Comum_Licenca(array(
                 'api_base'   => self::API_BASE,
                 'product'    => self::PRODUCT_ID,
                 'public_key' => self::PUBLIC_KEY,

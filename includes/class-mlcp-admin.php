@@ -174,7 +174,7 @@ class MLCP_Admin {
             if (empty($meta['expire_at'])) {
                 echo '-';
             } elseif (MLCP_Helpers::is_item_expired($post_id)) {
-                echo '<span style="color:#b32d2e;font-weight:600;">' . esc_html__('Expirado', MLCP_TEXT_DOMAIN) . '</span>';
+                echo '<span style="color:#E8711A;font-weight:600;">' . esc_html__('Expirado', MLCP_TEXT_DOMAIN) . '</span>';
             } else {
                 echo esc_html(wp_date('d/m/Y H:i', (int) $meta['expire_at'], wp_timezone()));
             }
@@ -402,13 +402,13 @@ class MLCP_Admin {
     }
 
     public static function ajax_track_event() {
-        $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
-        if (!wp_verify_nonce($nonce, 'mlcp_front_nonce')) {
-            wp_send_json_error(array('message' => __('Requisição inválida.', MLCP_TEXT_DOMAIN)), 403);
-        }
-
+        // Contador público, sem nonce: página com cache não perde contagem (método do ML Statistic).
         $post_id = isset($_POST['item_id']) ? (int) $_POST['item_id'] : 0;
         $event   = isset($_POST['event']) ? sanitize_key(wp_unslash($_POST['event'])) : '';
+
+        if ($post_id > 0 && get_post_type($post_id) === MLCP_POST_TYPE && !MLCP_Counter::accept($post_id, $event)) {
+            wp_send_json_success(array('ok' => false));
+        }
 
         if (!MLCP_Helpers::increment_analytics($post_id, $event)) {
             wp_send_json_error(array('message' => __('Evento inválido.', MLCP_TEXT_DOMAIN)), 400);

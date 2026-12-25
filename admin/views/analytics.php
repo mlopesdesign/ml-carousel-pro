@@ -117,7 +117,7 @@
                         <div class="mlcp-analytics-number"><span>CTR</span><strong><?php echo esc_html($ctr); ?></strong></div>
                         <div class="mlcp-analytics-number mlcp-analytics-last"><span>Última atividade</span><strong><?php echo esc_html($last); ?></strong></div>
                         <div class="mlcp-analytics-actions">
-                            <a class="button" href="<?php echo esc_url($reset_url); ?>" onclick="return confirm('Zerar os contadores deste banner?');">Reset</a>
+                            <a class="button" href="<?php echo esc_url($reset_url); ?>" onclick="return confirm('Zerar os contadores deste banner?');">Zerar</a>
                         </div>
                     </article>
                 <?php endforeach; ?>

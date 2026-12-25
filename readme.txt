@@ -2,9 +2,9 @@
 Contributors: marciolopes
 Tags: carousel, banner, slider, shortcode, groups
 Requires at least: 6.0
-Tested up to: 6.8
-Requires PHP: 7.4
-Stable tag: 1.15.0
+Tested up to: 7.0
+Requires PHP: 8.1
+Stable tag: 1.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,13 @@ No modo Contain, a imagem é exibida inteira sem corte, ideal para logos ou imag
 
 == Changelog ==
 
+= 1.16.0 =
+* Corrigido: em site com cache a estatística parava de contar. O contador agora usa o método do ML Statistic: robô não conta, repetição em 2 segundos é ignorada e o número de visitas continua valendo (melhorias de segurança).
+* Corrigido: duas contagens ao mesmo tempo somam as duas.
+* Melhoria: painel nas cores da marca, com o logo oficial.
+* Melhoria: motor de atualização e de licença únicos (ML Comum).
+* Ajuste: botão "Reset" agora se chama "Zerar".
+* Requer PHP 8.1 ou mais novo.
 = 1.15.0 =
 * Novo: slide em vídeo (MP4/WebM) — toca sozinho, sem som, em loop e sem controles, no carrossel e na Agenda.
 * Novo: WebP animado e GIF animado animam no banner: o plugin usa o arquivo original (os tamanhos reduzidos do WordPress ficam parados no 1º quadro).

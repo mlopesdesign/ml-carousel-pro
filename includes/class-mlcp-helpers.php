@@ -129,6 +129,10 @@ class MLCP_Helpers {
         $tabs = self::admin_tabs();
         ob_start();
         ?>
+        <div class="mlcp-brand">
+            <img src="<?php echo esc_url(MLCP_PLUGIN_URL . 'assets/images/logo-ml.svg'); ?>" alt="ML Lopes Design" width="52" height="52">
+            <div class="mlcp-brand-text"><span class="mlcp-brand-name">ML Banner Pro</span><span class="mlcp-brand-sub">Carrossel de banners</span></div>
+        </div>
         <div class="mlcp-shell-header">
             <div>
                 <div class="mlcp-eyebrow"><?php echo esc_html__('Painel profissional', MLCP_TEXT_DOMAIN); ?></div>

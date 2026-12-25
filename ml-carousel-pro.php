@@ -3,10 +3,10 @@
  * Plugin Name:       ML Banner Pro
  * Plugin URI:        https://mlopesdesign.com.br
  * Description:       Carrossel profissional com grupos, múltiplos shortcodes, ordenação administrativa, autoplay, analytics e integração segura com templates como Nicepage.
- * Version:           1.15.0
+ * Version:           1.16.0
  * Requires at least: 6.0
- * Requires PHP:      7.4
- * Tested up to:      6.8
+ * Requires PHP:      8.1
+ * Tested up to:      7.0
  * Author:            Marcio Lopes
  * Author URI:        https://mlopesdesign.com.br
  * License:           GPLv2 or later
@@ -42,7 +42,7 @@ if ( defined( 'MLCP_VERSION' ) ) {
     return; // Another ML plugin with same prefix is already loaded — abort silently
 }
 
-define('MLCP_VERSION',       '1.15.0');
+define('MLCP_VERSION',       '1.16.0');
 define('MLCP_BASENAME',      plugin_basename( __FILE__ ) );
 define('MLCP_PLUGIN_DIR',    plugin_dir_path(__FILE__));
 define('MLCP_PLUGIN_URL',    plugin_dir_url(__FILE__));
@@ -52,7 +52,9 @@ define('MLCP_GROUP_TAX',     'mlcp_group');
 define('MLCP_MENU_SLUG',     'mlcp-dashboard');
 define('MLCP_EXPIRATION_HOOK', 'mlcp_expire_item');
 
+require_once MLCP_PLUGIN_DIR . 'includes/ml-comum/carregar.php';
 require_once MLCP_PLUGIN_DIR . 'includes/class-mlcp-analytics-service.php';
+require_once MLCP_PLUGIN_DIR . 'includes/class-mlcp-counter.php';
 require_once MLCP_PLUGIN_DIR . 'includes/class-mlcp-helpers.php';
 require_once MLCP_PLUGIN_DIR . 'includes/class-mlcp-install.php';
 require_once MLCP_PLUGIN_DIR . 'includes/class-mlcp-post-types.php';
@@ -63,7 +65,9 @@ require_once MLCP_PLUGIN_DIR . 'includes/class-mlcp-meta-boxes.php';
 require_once MLCP_PLUGIN_DIR . 'includes/class-mlcp-shortcodes.php';
 require_once MLCP_PLUGIN_DIR . 'includes/class-mlcp-license-manager.php';
 MLCP_License_Manager::boot();
-require_once MLCP_PLUGIN_DIR . 'includes/class-mlcp-github-updater.php';
+if ( is_admin() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+    new ML_Comum_Atualizador( __FILE__, array( 'testado' => '7.2' ) );
+}
 
 register_activation_hook(__FILE__, array('MLCP_Install', 'activate'));
 
@@ -113,15 +117,6 @@ final class ML_Carousel_Pro {
         add_action('init', array('MLCP_Analytics_Service', 'maybe_migrate_legacy'));
 
         add_shortcode('ml_carousel', array('MLCP_Shortcodes', 'render'));
-
-        // GitHub Updater — single update engine only.
-        // Register immediately during plugin bootstrap so WordPress update checks
-        // on Plugins/Updates screens do not run before our filters exist.
-        // Painel, WP-Cron e WP-CLI (o init() decide); antes so no painel, e a atualizacao
-        // automatica do WP (que roda no cron) nunca via a versao nova.
-        if ( class_exists( 'MLCP_GitHub_Updater' ) ) {
-            MLCP_GitHub_Updater::init();
-        }
     }
 }
 

@@ -74,10 +74,19 @@ class MLCP_Analytics_Service {
     /**
      * Incrementa view para um item. Retorna false se item_id inválido.
      */
+    private static function lock( bool $on ): void {
+        global $wpdb;
+        $wpdb->query( $on ? "SELECT GET_LOCK('mlcp_analytics', 3)" : "SELECT RELEASE_LOCK('mlcp_analytics')" );
+        if ( $on ) {
+            wp_cache_delete( self::OPTION_PRIMARY, 'options' );
+        }
+    }
+
     public static function increment_view( int $item_id ): bool {
         if ( $item_id <= 0 ) {
             return false;
         }
+        self::lock( true );
         $data = self::get_data();
         $row  = $data[ $item_id ] ?? array( 'views' => 0, 'clicks' => 0, 'last' => 0 );
 
@@ -85,7 +94,9 @@ class MLCP_Analytics_Service {
         $row['last']  = time();
 
         $data[ $item_id ] = $row;
-        return self::save_data( $data );
+        $ok = self::save_data( $data );
+        self::lock( false );
+        return $ok;
     }
 
     /**
@@ -95,6 +106,7 @@ class MLCP_Analytics_Service {
         if ( $item_id <= 0 ) {
             return false;
         }
+        self::lock( true );
         $data = self::get_data();
         $row  = $data[ $item_id ] ?? array( 'views' => 0, 'clicks' => 0, 'last' => 0 );
 
@@ -102,7 +114,9 @@ class MLCP_Analytics_Service {
         $row['last']   = time();
 
         $data[ $item_id ] = $row;
-        return self::save_data( $data );
+        $ok = self::save_data( $data );
+        self::lock( false );
+        return $ok;
     }
 
     /**

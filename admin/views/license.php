@@ -100,25 +100,18 @@ $post_url = esc_url(admin_url('admin-post.php'));
                     <tr><td><strong>Sem licença</strong></td><td>Os banners publicados continuam no ar. Só o painel fica bloqueado para criar, editar e apagar.</td></tr>
                 </tbody>
             </table>
-            <p class="mlcp-license-note">A licença é conferida uma vez por dia. Sem internet, o site continua liberado por até 7 dias.</p>
+            <p class="mlcp-license-note">A licença é conferida uma vez por dia.</p>
         </section>
         <section class="mlcp-card-panel">
             <div class="mlcp-card-head">
                 <h2>Atualizações via GitHub</h2>
                 <span class="mlcp-pill is-dark">GitHub Updater</span>
             </div>
-            <?php
-            $diag = MLCP_GitHub_Updater::get_diagnostics();
-            ?>
             <table class="widefat striped">
                 <tbody>
-                    <tr><td><strong>Repositório configurado</strong></td><td><a href="<?php echo esc_url( $diag['repo'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $diag['repo'] ); ?></a></td></tr>
-                    <tr><td><strong>Versão instalada</strong></td><td><?php echo esc_html( $diag['current_version'] ); ?></td></tr>
-                    <tr><td><strong>Versão no GitHub</strong></td><td><?php echo esc_html( $diag['remote_version'] ); ?></td></tr>
-                    <tr><td><strong>Atualização disponível</strong></td><td><?php echo esc_html( $diag['update_available'] ); ?></td></tr>
-                    <tr><td><strong>Status da fonte</strong></td><td><?php echo esc_html( $diag['source_status'] ); ?></td></tr>
-                    <tr><td><strong>Token</strong></td><td><?php echo esc_html( $diag['token_set'] ); ?></td></tr>
-                    <tr><td><strong>ZIP detectado no release</strong></td><td><?php echo esc_html( $diag['zip_detected'] ); ?></td></tr>
+                    <tr><td><strong>Repositório</strong></td><td><a href="https://github.com/mlopesdesign/ml-carousel-pro-releases" target="_blank" rel="noopener">github.com/mlopesdesign/ml-carousel-pro-releases</a></td></tr>
+                    <tr><td><strong>Versão instalada</strong></td><td><?php echo esc_html( MLCP_VERSION ); ?></td></tr>
+                    <tr><td><strong>Procurar versão nova</strong></td><td><a href="<?php echo esc_url( admin_url( 'plugins.php' ) ); ?>">Tela Plugins, link Verificar atualizações</a></td></tr>
                 </tbody>
             </table>
             <p class="mlcp-license-note">As atualizações vêm do repositório público de releases; nenhum token é necessário.</p>

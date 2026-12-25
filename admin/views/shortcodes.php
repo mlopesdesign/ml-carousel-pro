@@ -3,6 +3,7 @@
 
     <div class="mlcp-card-panel">
         <h2>Shortcode base</h2>
+        <p>Neste plugin o shortcode é <code>[ml_carousel]</code> e a pasta se chama <code>ml-carousel-pro</code>. Os nomes foram mantidos para não quebrar páginas já publicadas.</p>
         <div class="mlcp-inline-shortcode mlcp-inline-shortcode--large">
             <code>[ml_carousel group="slug-do-grupo"]</code>
             <button type="button" class="button button-primary mlcp-copy-shortcode" data-shortcode='[ml_carousel group="slug-do-grupo"]'>Copiar</button>
