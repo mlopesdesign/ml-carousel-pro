@@ -331,3 +331,15 @@ body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,
 body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content .widefat.mlcp-plan-table,
 body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content .widefat.mlcp-plan-table :is(thead,tbody,tr,th,td){background-color:#2D2D2D;color:#F2F2F2;border-color:#3A3A3A}
 body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content .wrap .notice{background:#2D2D2D;color:#F2F2F2}
+/* 1.16.3 revisão de design: contraste */
+body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content .widefat,
+body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content .widefat :is(thead,tbody,tfoot,tr,th,td),
+body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content .widefat.striped>tbody>:nth-child(odd){background-color:#2D2D2D;color:#F2F2F2;border-color:#3A3A3A}
+body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content .widefat code{background:#1F1F1F;color:#F2F2F2}
+body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content select option:is(:checked,:hover,:focus){color:#1F1F1F}
+body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content :is(input,textarea)::placeholder{color:#B0B0B0}
+body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content .subsubsub .count{color:#B0B0B0!important}
+body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content .mlcp-pill.is-soft{background:#1F1F1F}
+body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content .postbox :is(.handle-order-higher,.handle-order-lower,.handlediv):is(:hover,:focus),
+body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content .postbox :is(.handle-order-higher,.handle-order-lower,.handlediv):is(:hover,:focus) span,
+body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content .wp-list-table .toggle-row:is(:hover,:focus){color:#FFFFFF}
