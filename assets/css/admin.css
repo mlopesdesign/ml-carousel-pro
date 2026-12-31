@@ -343,3 +343,9 @@ body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,
 body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content .postbox :is(.handle-order-higher,.handle-order-lower,.handlediv):is(:hover,:focus),
 body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content .postbox :is(.handle-order-higher,.handle-order-lower,.handlediv):is(:hover,:focus) span,
 body:is(.post-type-mlcp_item,.taxonomy-mlcp_group,.toplevel_page_mlcp-dashboard,[class*="_page_mlcp-"]) #wpbody-content .wp-list-table .toggle-row:is(:hover,:focus){color:#FFFFFF}
+
+/* Toasts legiveis: sucesso verde, erro vermelho, texto sempre com contraste. */
+html body .mlcp-copy-toast:not(.is-error),html body .mlcp-toast.is-success{background:#1E7B34!important;border-color:#1E7B34!important;color:#FFFFFF!important}
+html body .mlcp-copy-toast:not(.is-error) *,html body .mlcp-copy-toast:not(.is-error)::before,html body .mlcp-copy-toast:not(.is-error) *::before,html body .mlcp-toast.is-success *,html body .mlcp-toast.is-success::before,html body .mlcp-toast.is-success *::before{color:#FFFFFF!important;fill:#FFFFFF!important}
+html body .mlcp-copy-toast.is-error,html body .mlcp-toast.is-error{background:#B42318!important;border-color:#B42318!important;color:#FFFFFF!important}
+html body .mlcp-copy-toast.is-error *,html body .mlcp-copy-toast.is-error::before,html body .mlcp-copy-toast.is-error *::before,html body .mlcp-toast.is-error *,html body .mlcp-toast.is-error::before,html body .mlcp-toast.is-error *::before{color:#FFFFFF!important;fill:#FFFFFF!important}
